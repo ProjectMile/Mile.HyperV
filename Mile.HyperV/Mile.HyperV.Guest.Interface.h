@@ -5750,6 +5750,7 @@ typedef enum _HV_EXT_CALL
 typedef enum _HV_VBS_CALL
 {
     HvCallVbsVmCallReport = 0xC001,
+    HvCallVbsVmCallAuthorizeDeviceIo = 0xC003,
 } HV_VBS_CALL, *PHV_VBS_CALL;
 
 // HvCallVbsVmCallReport | 0xC001
@@ -5853,6 +5854,17 @@ typedef struct HV_CALL_ATTRIBUTES _HV_VBS_OUTPUT_VM_CALL_REPORT
 {
     HV_UINT8 Report[HV_VBS_VM_MAX_REPORT_SIZE];
 } HV_VBS_OUTPUT_VM_CALL_REPORT, *PHV_VBS_OUTPUT_VM_CALL_REPORT;
+
+// HvCallVbsVmCallAuthorizeDeviceIo | 0xC003
+
+typedef struct HV_CALL_ATTRIBUTES _HV_VBS_INPUT_VM_CALL_AUTHORIZE_DEVICE_IO
+{
+    HV_UINT64 LogicalDeviceId;
+    // 1 to authorize the device's DMA, and 0 to unauthorize it.
+    HV_UINT8 Authorize;
+    HV_UINT8 Reserved[7];
+} HV_VBS_INPUT_VM_CALL_AUTHORIZE_DEVICE_IO, *PHV_VBS_INPUT_VM_CALL_AUTHORIZE_DEVICE_IO;
+HV_STATIC_ASSERT(sizeof(HV_VBS_INPUT_VM_CALL_AUTHORIZE_DEVICE_IO) == 16);
 
 #ifdef _MSC_VER
 #if (_MSC_VER >= 1200)
