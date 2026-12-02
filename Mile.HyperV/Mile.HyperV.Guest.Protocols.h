@@ -6311,7 +6311,8 @@ typedef struct _UEFI_CONFIG_FLAGS
         HV_UINT64 ForceDmaBounceEnabled : 1;
         // Expose the emulated IPMI BMC via SMBIOS Type 38.
         HV_UINT64 IpmiEnabled : 1;
-        HV_UINT64 Reserved:30;
+        HV_UINT64 TpmLargeBuffersEnabled : 1;
+        HV_UINT64 Reserved : 29;
     } Flags;
 } UEFI_CONFIG_FLAGS, *PUEFI_CONFIG_FLAGS;
 

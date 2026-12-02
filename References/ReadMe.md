@@ -107,7 +107,7 @@ https://github.com/microsoft/mu_msvm
 
 ### Referenced Version
 
-https://github.com/microsoft/mu_msvm/tree/v26.0.56
+https://github.com/microsoft/mu_msvm/tree/v26.0.61
 
 ### Referenced by Mile.HyperV:
 
