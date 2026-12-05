@@ -1122,7 +1122,7 @@ typedef struct _SYNTHVID_MESSAGE
     HV_UINT8 Data[HV_ANYSIZE_ARRAY];
 } SYNTHVID_MESSAGE, *PSYNTHVID_MESSAGE;
 
-// The following messages are listed in order of occurance during startup and
+// The following messages are listed in order of occurrence during startup and
 // handshaking.
 
 // VSC to VSP
@@ -1358,8 +1358,8 @@ typedef struct _SYNTHVID_DIRT_MESSAGE
 
 #define DEFAULT_VRAM_SIZE_WIN7 (4 * 1024 * 1024)
 
-// In Win8 the synthetic video device upgraded the color depth capabilty from 16
-// to 32 bits per pixel.
+// In Win8 the synthetic video device upgraded the color depth capability from
+// 16 to 32 bits per pixel.
 #define DEFAULT_VRAM_SIZE_WIN8 (2 * DEFAULT_VRAM_SIZE_WIN7)
 
 // *****************************************************************************
@@ -1785,7 +1785,7 @@ HV_STATIC_ASSERT(VMSTORAGE_SIZEOF_VMSCSI_REQUEST_REVISION_1 == 0x24);
 
 HV_STATIC_ASSERT(VMSTORAGE_SIZEOF_VMSCSI_REQUEST_REVISION_2 == 0x34);
 
-// This structure is sent during the intialization phase to get the different
+// This structure is sent during the initialization phase to get the different
 // properties of the channel.
 // The reserved properties are not guaranteed to be zero before protocol version
 // 5.1.
@@ -1907,7 +1907,7 @@ typedef struct _VSTOR_PACKET
         VSTOR_CLIENT_PROPERTIES ClientProperties;
         VSTOR_NOTIFICATION_PACKET NotificationPacket;
 
-        // Buffer. The buffer size will be the maximun of union members. It is
+        // Buffer. The buffer size will be the maximum of union members. It is
         // used to transfer data.
         HV_UINT8 Buffer[0x34];
     };
@@ -6078,6 +6078,7 @@ typedef enum _UEFI_CONFIG_STRUCTURE_TYPE
     UefiConfigHmat = 0x26,
     UefiConfigIort = 0x27,
     UefiConfigPcieBarApertures = 0x28,
+    UefiConfigX64TimerInformation = 0x29,
 } UEFI_CONFIG_STRUCTURE_TYPE, *PUEFI_CONFIG_STRUCTURE_TYPE;
 
 // Config Structures.
@@ -6312,7 +6313,9 @@ typedef struct _UEFI_CONFIG_FLAGS
         // Expose the emulated IPMI BMC via SMBIOS Type 38.
         HV_UINT64 IpmiEnabled : 1;
         HV_UINT64 TpmLargeBuffersEnabled : 1;
-        HV_UINT64 Reserved : 29;
+        // Opt out of Hyper-V on ordinary boots.
+        HV_UINT64 HvDisabled : 1;
+        HV_UINT64 Reserved : 28;
     } Flags;
 } UEFI_CONFIG_FLAGS, *PUEFI_CONFIG_FLAGS;
 
@@ -6474,7 +6477,7 @@ typedef struct _UEFI_IGVM_LOADER_BLOCK
 // after the header.
 typedef struct _EFI_EVENT_DESCRIPTOR
 {
-    // Optional GUID identifing the producer of the event
+    // Optional GUID identifying the producer of the event
     HV_GUID Producer;
     // Optional GUID used to correlate an event entry with another event entry
     HV_GUID CorrelationId;

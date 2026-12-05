@@ -136,7 +136,7 @@ typedef HV_UINT16 HV_STATUS, *PHV_STATUS;
 // An attempt to retrieve debugging data failed because none was available.
 #define HV_STATUS_NO_DATA ((HV_STATUS)0x001B)
 
-// The physical connection being used for debuggging has not recorded any
+// The physical connection being used for debugging has not recorded any
 // receive activity since the last operation.
 #define HV_STATUS_INACTIVE ((HV_STATUS)0x001C)
 
@@ -670,7 +670,7 @@ typedef enum _HV_REGISTER_NAME
     // Guest Debug
     HvRegisterDebugDeviceOptions = 0x00000260,
 
-    // Memory Zeroing Conrol Register
+    // Memory Zeroing Control Register
     HvRegisterMemoryZeroingControl = 0x00000270,
 
     // Pending Interruption Register
@@ -3952,7 +3952,7 @@ typedef enum _HV_IOMMU_FAULT_TYPE
     // Hardware blocked an interrupt request.
     HvIommuInterruptFault,
 #if defined(_M_ARM64)
-    // The IOMMU retrieved a transation for a DMA transaction, but the
+    // The IOMMU retrieved a translation for a DMA transaction, but the
     // transaction has insufficient privileges.
     HvIommuPermissionFault,
     // An output address contained an unexpected number of bits.
@@ -4701,7 +4701,7 @@ typedef enum _HV_CALL_CODE
     // V1 Power Management and Run time metrics IDs
     HvCallGetLogicalProcessorRunTime = 0x0004,
 
-    // Deprectated index, now repurposed for updating processor features.
+    // Deprecated index, now repurposed for updating processor features.
     HvCallUpdateHvProcessorFeatures = 0x0005,
 
     // Deprecated index, now repurposed for switching to and from alias map.
@@ -4936,7 +4936,7 @@ typedef enum _HV_CALL_CODE
     // V3 Synthetic machine check injection
     HvCallInjectSyntheticMachineCheck = 0x008C,
 
-    // V4 Parition Management IDs
+    // V4 Partition Management IDs
     HvCallScrubPartition = 0x008D,
 
     // V4 Debugger and livedump hypercalls.
