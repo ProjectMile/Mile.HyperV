@@ -17,6 +17,7 @@
 // - Symbols in Windows version 10.0.19041.0's rdpcorets.dll
 // - Symbols in Windows version 10.0.19041.0's vmuidevices.dll
 // - Symbols in Windows version 10.0.19041.0's ntoskrnl.exe
+// - Symbols in Windows version 10.0.19041.0's dxgkrnl.sys
 
 #ifndef MILE_HYPERV_VMBUS
 #define MILE_HYPERV_VMBUS
@@ -528,6 +529,37 @@ const HV_GUID VSMB_INSTANCE_ID =
     0x60BA,
     0x4D07,
     { 0x84, 0x7C, 0x34, 0x93, 0x60, 0x9C, 0x08, 0x70 }
+};
+
+// *****************************************************************************
+// Microsoft Virtual Render Device (WDDM GPU Paravirtualization)
+//
+
+// {DDE9CBC0-5060-4436-9448-EA1254A5D177}
+const HV_GUID DXGK_PER_VM_VMBUS_CHANNEL_CLASS_ID =
+{
+    0xDDE9CBC0,
+    0x5060,
+    0x4436,
+    { 0x94, 0x48, 0xEA, 0x12, 0x54, 0xA5, 0xD1, 0x77 }
+};
+
+// {711DAD3A-73CE-468B-90A9-EDE6906841B2}
+const HV_GUID DXGK_PER_VM_VMBUS_CHANNEL_INSTANCE_ID =
+{
+    0x711DAD3A,
+    0x73CE,
+    0x468B,
+    { 0x90, 0xA9, 0xED, 0xE6, 0x90, 0x68, 0x41, 0xB2 }
+};
+
+// {6E382D18-3336-4F4B-ACC4-2B7703D4DF4A}
+const HV_GUID DXGK_PER_VIRTUAL_GPU_VMBUS_CHANNEL_CLASS_ID =
+{
+    0x6E382D18,
+    0x3336,
+    0x4F4B,
+    { 0xAC, 0xC4, 0x2B, 0x77, 0x03, 0xD4, 0xDF, 0x4A }
 };
 
 #ifdef _MSC_VER
