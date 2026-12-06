@@ -1,5 +1,15 @@
 ﻿# Mile.HyperV Release Notes
 
+**Mile.HyperV 1.2.1173.0**
+
+- Start to add Microsoft Virtual Render Device definitions from Windows 10 Build
+  19041's dxgkrnl.sys.
+- Revise the definitions via
+  https://github.com/microsoft/mu_msvm/tree/v26.0.71.
+- Revise the definitions via
+  https://github.com/microsoft/openvmm/tree/ef7b729d44a540bf1bf6f495c368b82183d98fd1.
+- Update Mile.Mobility to 1.1.755.
+
 **Mile.HyperV 1.2.1145.0**
 
 - Fix alignment issue for HV_OUTPUT_TRANSLATE_VIRTUAL_ADDRESS_EX_PRIVATE
