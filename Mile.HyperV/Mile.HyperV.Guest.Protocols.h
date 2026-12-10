@@ -4663,6 +4663,17 @@ typedef struct _VPCI_DELETE_INTERRUPT_MESSAGE
     VPCI_MESSAGE_RESOURCE RemappedMsiResource;
 } VPCI_DELETE_INTERRUPT_MESSAGE, *PVPCI_DELETE_INTERRUPT_MESSAGE;
 
+// Message to complete the pending ejection of a device.
+typedef struct _VPCI_DEVICE_EJECT_COMPLETE
+{
+    // Type of message (must be VpciMsgEjectComplete)
+    VPCI_PACKET_HEADER Header;
+    // PCI slot number of the target device
+    PCI_SLOT_NUMBER Slot;
+    // Completion status of the ejection operation
+    HV_UINT32 Status;
+} VPCI_DEVICE_EJECT_COMPLETE, *PVPCI_DEVICE_EJECT_COMPLETE;
+
 // Base message format for PDO (Physical Device Object) operations.
 // Used for operations like release resources.
 typedef struct _VPCI_PDO_MESSAGE
@@ -5095,6 +5106,8 @@ typedef HV_UINT16 IC_MSG_TYPE, *PIC_MSG_TYPE;
 #define IC_STATUS_FAIL 0x80004005
 // The operation is not supported. (HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED))
 #define IC_STATUS_NOT_SUPPORTED 0x80070032
+// A request argument is invalid. (HRESULT_FROM_WIN32(ERROR_INVALID_PARAMETER))
+#define IC_STATUS_INVALID_ARGUMENT 0x80070057
 // Not found. (WBEM_E_NOT_FOUND)
 #define IC_STATUS_NOT_FOUND 0x80041002
 

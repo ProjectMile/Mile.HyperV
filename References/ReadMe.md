@@ -157,7 +157,7 @@ https://github.com/microsoft/openvmm
 
 ### Referenced Version
 
-https://github.com/microsoft/openvmm/tree/ef7b729d44a540bf1bf6f495c368b82183d98fd1
+https://github.com/microsoft/openvmm/tree/c1a6edc0f90a11b4e6c11bcf07bda40cdc9d05f4
 
 ### Referenced by Mile.HyperV:
 
