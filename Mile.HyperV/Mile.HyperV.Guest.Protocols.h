@@ -6328,7 +6328,8 @@ typedef struct _UEFI_CONFIG_FLAGS
         HV_UINT64 TpmLargeBuffersEnabled : 1;
         // Opt out of Hyper-V on ordinary boots.
         HV_UINT64 HvDisabled : 1;
-        HV_UINT64 Reserved : 28;
+        HV_UINT64 Smbios38 : 1;
+        HV_UINT64 Reserved : 27;
     } Flags;
 } UEFI_CONFIG_FLAGS, *PUEFI_CONFIG_FLAGS;
 
