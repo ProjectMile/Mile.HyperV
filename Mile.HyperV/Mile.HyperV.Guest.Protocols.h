@@ -6092,6 +6092,7 @@ typedef enum _UEFI_CONFIG_STRUCTURE_TYPE
     UefiConfigIort = 0x27,
     UefiConfigPcieBarApertures = 0x28,
     UefiConfigX64TimerInformation = 0x29,
+    UefiConfigArm64Interrupts = 0x2A, // UEFI_CONFIG_ARM64_INTERRUPTS
 } UEFI_CONFIG_STRUCTURE_TYPE, *PUEFI_CONFIG_STRUCTURE_TYPE;
 
 // Config Structures.
@@ -6429,8 +6430,8 @@ typedef struct _PCIE_BAR_APERTURE_ENTRY
     HV_UINT16 Segment;
     HV_UINT8 StartBus;
     HV_UINT8 EndBus;
-    /// The UID here must match the UID described in the SSDT for the
-    /// corresponding host bridge.
+    // The UID here must match the UID described in the SSDT for the
+    // corresponding host bridge.
     HV_UINT32 Uid;
     HV_UINT64 LowMmioBase;
     HV_UINT64 LowMmioLength;
@@ -6476,6 +6477,39 @@ typedef struct _UEFI_IGVM_LOADER_BLOCK
 {
     HV_UINT32 NumberOfProcessors;
 } UEFI_IGVM_LOADER_BLOCK, *PUEFI_IGVM_LOADER_BLOCK;
+
+// Standard interrupt assignments.
+// See ARM base system architecture.
+// 3.6 PPI assignments
+// RB_PPI_00 A base system must map the interrupts shown in Table 3, Table 4 and
+// Table 5 to PPI.
+// IQKQRP The interrupt IDs in an implementation are allowed to be different
+// from the recommended values that are given in the following tables. However,
+// assignment of the PPIs within the base PPI INTID range of 16 - 31 is
+// recommended. Failure to use these values might result in compatibility issues
+// where software is expecting these values.
+typedef struct _UEFI_CONFIG_ARM64_INTERRUPTS
+{
+    UEFI_CONFIG_HEADER Header;
+
+    // RB_PPI_01 Table 3: PPI assignments for operating system
+
+    // Non-secure physical timer interrupt.
+    HV_UINT8 CNTP;
+    // Virtual timer interrupt.
+    HV_UINT8 CNTV;
+
+    // RB_PPI_02 Table 4: PPI assignments for Hypervisor
+
+    // Non-secure EL2 virtual timer interrupt if PEs are Armv8.1 or greater.
+    HV_UINT8 CNTHV;
+    // Non-secure EL2 physical timer interrupt.
+    HV_UINT8 CNTHP;
+    // The virtual PE interface list register overflow interrupt.
+    HV_UINT8 GicMaintenance;
+    HV_UINT8 PaddingForAlignment[3];
+} UEFI_CONFIG_ARM64_INTERRUPTS, *PUEFI_CONFIG_ARM64_INTERRUPTS;
+HV_STATIC_ASSERT((sizeof(UEFI_CONFIG_ARM64_INTERRUPTS) % 8) == 0);
 
 #pragma pack(pop)
 
